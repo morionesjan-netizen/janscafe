@@ -1,0 +1,40 @@
+body {
+  font-family: Arial;
+  background-color: #e76f2f;
+  color: black;
+  text-align: center;
+}
+
+.container {
+  margin-top: 50px;
+}
+
+input {
+  padding: 10px;
+  margin: 10px;
+  width: 250px;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #c7511f;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 20px;
+}
+
+button:hover {
+  background-color: #a63f16;
+}
+
+.products {
+  display: flex;
+  justify-content: center;
+  gap: 100px;
+  margin-top: 50px;
+}
+
+.product img {
+  width: 150px;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Register</h1>
+
+<div class="container">
+  <input type="text" id="name" placeholder="Name"><br>
+  <input type="email" id="email" placeholder="Email"><br>
+  <input type="password" id="password" placeholder="Password"><br>
+  <input type="text" id="contact" placeholder="Contact"><br>
+
+  <button onclick="register()">Register</button><br><br>
+
+  <a href="index.html">Back to Login</a>
+</div>
+
+<script>
+function register() {
+  fetch('/register', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value,
+      contact: document.getElementById('contact').value
+    })
+  })
+  .then(res => res.text())
+  .then(data => {
+    alert(data);
+    window.location.href = "index.html";
+  })
+  .catch(err => alert(err));
+}
+</script>
+
+</body>
+</html>

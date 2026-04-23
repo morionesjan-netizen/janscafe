@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Login</h1>
+
+<div class="container">
+  <input type="email" id="email" placeholder="Email"><br>
+  <input type="password" id="password" placeholder="Password"><br>
+  <button onclick="login()">Login</button><br><br>
+
+  <a href="register.html">Create Account</a>
+</div>
+
+<script>
+function login() {
+  fetch('/login', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value
+    })
+  })
+  .then(res => {
+    if (!res.ok) throw new Error("Invalid credentials");
+    return res.text();
+  })
+  .then(data => {
+    if (data === "success") {
+      window.location.href = "home.html"; // ✅ redirect here
+    } else {
+      alert(data);
+    }
+  })
+  .catch(err => alert(err.message));
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jan's Cafe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>☕ Welcome to Jan's Cafe</h1>
+
+<div class="products">
+
+  <div class="product">
+    <img src="images/iced.png">
+    <p>₱85.00</p>
+    <button onclick="buy('Iced Coffee')">BUY</button>
+  </div>
+
+  <div class="product">
+    <img src="images/hot.png">
+    <p>₱75.00</p>
+    <button onclick="buy('Hot Latte')">BUY</button>
+  </div>
+
+</div>
+
+<script>
+function buy(product) {
+  alert(product + " ordered!");
+}
+</script>
+
+</body>
+</html>
